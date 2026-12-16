@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprender Cibersegurança — NAVEGIX</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+    }
+    .topic-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .filter-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: var(--border-accent);
+      color: var(--accent-primary-hover);
+    }
+    .topic-card ul {
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .compare-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      font-size: 0.88rem;
+    }
+    .compare-tabs {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+    .compare-btn {
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .compare-btn.active-bad {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+    .compare-btn.active-good {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #047857;
+    }
+    .mini-check {
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.75rem;
+      margin-top: auto;
+    }
+    .mini-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">NX</div>
+        <div class="brand-text">NAVE<span>GIX</span></div>
+      </a>
+      <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="aprender.html" class="active">Aprender</a></li>
+        <li><a href="academy.html">Academy</a></li>
+        <li><a href="kids.html">Kids</a></li>
+        <li><a href="professores.html">Professores</a></li>
+        <li><a href="ferramentas.html">Ferramentas</a></li>
+        <li><a href="perfil.html">Perfil</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="perfil.html" class="xp-pill" id="header-xp-pill">Nível 1 • 0 XP</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Secção Educativa Interativa</span>
+        <h1>Aprende com Exemplos Reais e Práticos</h1>
+        <p>Explora os temas, alterna entre exemplos perigosos e seguros e responde aos mini-desafios para ganhares XP.</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="topic-filters" role="group" aria-label="Filtrar temas">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="ameacas">Vírus & Malware</button>
+          <button class="filter-btn" data-filter="fraudes">Phishing & Burlas</button>
+          <button class="filter-btn" data-filter="protecao">Palavras-passe & Dispositivos</button>
+          <button class="filter-btn" data-filter="privacidade">Redes Sociais & Dados</button>
+        </div>
+        <input type="search" id="topic-search" class="input" style="max-width:270px;" placeholder="Pesquisar tema (ex.: ransomware)...">
+      </div>
+
+      <div class="grid-2" id="topics-grid">
+        <!-- Tema 1 -->
+        <article class="card topic-card" data-category="ameacas">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="card-icon">🦠</div>
+            <span class="threat-badge badge-danger">Ameaças</span>
+          </div>
+          <h3>Vírus, Malware e Ransomware</h3>
+          <p><strong>Malware</strong> é qualquer programa malicioso criado para danificar, espiar ou bloquear dispositivos e ficheiros.</p>
+          <ul>
+            <li><strong>Trojans:</strong> Ficam escondidos em jogos piratas ou programas falsos.</li>
+            <li><strong>Ransomware:</strong> Encripta os teus ficheiros e exige dinheiro para os devolver.</li>
+            <li><strong>Spyware:</strong> Regista teclas e dados pessoais sem autorização.</li>
+          </ul>
+          <div class="compare-box" data-bad="Ficheiro recebido por email: <code>Fatura_Urgente.pdf.exe</code> — extensão dupla suspeita!" data-good="Atualização oficial transferida diretamente nas Definições do Windows/macOS ou loja oficial.">
+            <div class="compare-tabs">
+              <button class="compare-btn active-bad" data-mode="bad">🚨 Exemplo Perigoso</button>
+              <button class="compare-btn" data-mode="good">✅ Exemplo Seguro</button>
+            </div>
+            <div class="compare-content"></div>
+          </div>
+          <div class="mini-check" data-answer="nao" data-id="learn_malware">
+            <strong style="font-size:0.86rem;">Mini-desafio: Deves abrir um anexo chamado <code>Premio.zip.exe</code>?</strong>
+            <div class="mini-actions">
+              <button class="btn btn-secondary btn-sm" data-choice="sim">Sim, parece normal</button>
+              <button class="btn btn-secondary btn-sm" data-choice="nao">Não, é suspeito</button>
+            </div>
+            <div class="mini-feedback" style="font-size:0.84rem;margin-top:0.45rem;"></div>
+          </div>
+        </article>
+
+        <!-- Tema 2 -->
+        <article class="card topic-card" data-category="fraudes">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="card-icon">🎣</div>
+            <span class="threat-badge badge-warn">Fraudes</span>
+          </div>
+          <h3>Phishing e Burlas Online</h3>
+          <p>Atacantes imitam bancos, transportadoras ou redes sociais para roubar credenciais ou dinheiro.</p>
+          <ul>
+            <li><strong>Urgência artificial:</strong> "A tua conta será apagada hoje!"</li>
+            <li><strong>Domínios parecidos:</strong> <code>paypa1-seguro.com</code> em vez de <code>paypal.com</code>.</li>
+            <li><strong>MB WAY / SMS (Smishing):</strong> Pedidos falsos de confirmação ou pagamento de taxas.</li>
+          </ul>
+          <div class="compare-box" data-bad="Remetente: <code>suporte@ctt-entregas-rapidas.xyz</code> — pede 2,50€ por link." data-good="Aviso na app oficial dos CTT ou email do domínio oficial <code>@ctt.pt</code> sem pedir códigos secretos.">
+            <div class="compare-tabs">
+              <button class="compare-btn active-bad" data-mode="bad">🚨 Exemplo Falso</button>
+              <button class="compare-btn" data-mode="good">✅ Exemplo Legítimo</button>
+            </div>
+            <div class="compare-content"></div>
+          </div>
+          <div class="mini-check" data-answer="dominio" data-id="learn_phishing">
+            <strong style="font-size:0.86rem;">Mini-desafio: O que deves verificar primeiro num link recebido por SMS?</strong>
+            <div class="mini-actions">
+              <button class="btn btn-secondary btn-sm" data-choice="cor">A cor do botão</button>
+              <button class="btn btn-secondary btn-sm" data-choice="dominio">O domínio oficial do site</button>
+            </div>
+            <div class="mini-feedback" style="font-size:0.84rem;margin-top:0.45rem;"></div>
+          </div>
+        </article>
+
+        <!-- Tema 3 -->
+        <article class="card topic-card" data-category="protecao">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="card-icon">🔐</div>
+            <span class="threat-badge badge-safe">Proteção</span>
+          </div>
+          <h3>Palavras-passe Seguras e 2FA</h3>
+          <p>Palavras-passe curtas ou repetidas são facilmente descobertas por ataques automáticos de força bruta.</p>
+          <ul>
+            <li>Usa <strong>12+ caracteres</strong> com maiúsculas, minúsculas, números e símbolos.</li>
+            <li>Cria uma palavra-passe diferente para cada serviço importante.</li>
+            <li>Ativa a <strong>Autenticação de Dois Fatores (2FA)</strong>.</li>
+          </ul>
+          <div class="compare-box" data-bad="<code>benfica2010</code> ou <code>12345678</code> — descobertas em menos de 1 segundo!" data-good="<code>Chuva!Serafim#2026Sol</code> + 2FA por aplicação autenticadora.">
+            <div class="compare-tabs">
+              <button class="compare-btn active-bad" data-mode="bad">🚨 Senha Fraca</button>
+              <button class="compare-btn" data-mode="good">✅ Senha Forte</button>
+            </div>
+            <div class="compare-content"></div>
+          </div>
+          <div class="mini-check" data-answer="nao" data-id="learn_pwd">
+            <strong style="font-size:0.86rem;">Mini-desafio: É seguro usar a mesma palavra-passe no email e nos jogos?</strong>
+            <div class="mini-actions">
+              <button class="btn btn-secondary btn-sm" data-choice="sim">Sim, é mais fácil</button>
+              <button class="btn btn-secondary btn-sm" data-choice="nao">Não, nunca repetir</button>
+            </div>
+            <div class="mini-feedback" style="font-size:0.84rem;margin-top:0.45rem;"></div>
+          </div>
+        </article>
+
+        <!-- Tema 4 -->
+        <article class="card topic-card" data-category="privacidade">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="card-icon">📱</div>
+            <span class="threat-badge badge-info">Privacidade</span>
+          </div>
+          <h3>Redes Sociais e Roubo de Dados</h3>
+          <p>Publicações públicas revelam rotinas, localização e dados pessoais que podem ser usados em fraudes.</p>
+          <ul>
+            <li>Mantém o perfil <strong>privado</strong> e aceita apenas pessoas que conheces.</li>
+            <li>Nunca publiques morada, cartão de cidadão, bilhetes ou horários escolares.</li>
+            <li>Desconfia de mensagens a oferecer prémios ou a pedir fotos privadas.</li>
+          </ul>
+          <div class="compare-box" data-bad="Foto pública do passe escolar com nome completo, escola e morada visíveis." data-good="Perfil privado apenas para amigos próximos e sem dados pessoais sensíveis nas fotos.">
+            <div class="compare-tabs">
+              <button class="compare-btn active-bad" data-mode="bad">🚨 Risco de Privacidade</button>
+              <button class="compare-btn" data-mode="good">✅ Boa Prática</button>
+            </div>
+            <div class="compare-content"></div>
+          </div>
+          <div class="mini-check" data-answer="bloquear" data-id="learn_social">
+            <strong style="font-size:0.86rem;">Mini-desafio: Um desconhecido pede-te uma foto e a morada. O que fazes?</strong>
+            <div class="mini-actions">
+              <button class="btn btn-secondary btn-sm" data-choice="enviar">Envio só a morada</button>
+              <button class="btn btn-secondary btn-sm" data-choice="bloquear">Bloqueio e aviso um adulto</button>
+            </div>
+            <div class="mini-feedback" style="font-size:0.84rem;margin-top:0.45rem;"></div>
+          </div>
+        </article>
+
+        <!-- Tema 5 -->
+        <article class="card topic-card" data-category="protecao">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="card-icon">💻</div>
+            <span class="threat-badge badge-safe">Dispositivos</span>
+          </div>
+          <h3>Proteção de Dispositivos e Wi-Fi</h3>
+          <p>Redes públicas e dispositivos desatualizados são portas de entrada comuns para ataques.</p>
+          <ul>
+            <li>Ativa bloqueio automático de ecrã com PIN forte ou biometria.</li>
+            <li>Evita aceder ao banco ou alterar senhas em <strong>Wi-Fi público aberto</strong>.</li>
+            <li>Mantém o sistema operativo e as apps sempre atualizados.</li>
+          </ul>
+          <div class="compare-box" data-bad="Ligar-se à rede <code>WiFi_Gratis_Centro</code> sem palavra-passe e entrar no Homebanking." data-good="Usar dados móveis ou rede Wi-Fi privada protegida com WPA2/WPA3.">
+            <div class="compare-tabs">
+              <button class="compare-btn active-bad" data-mode="bad">🚨 Ligação Arriscada</button>
+              <button class="compare-btn" data-mode="good">✅ Ligação Segura</button>
+            </div>
+            <div class="compare-content"></div>
+          </div>
+          <div class="mini-check" data-answer="sim" data-id="learn_wifi">
+            <strong style="font-size:0.86rem;">Mini-desafio: Atualizar o telemóvel ajuda a corrigir falhas de segurança?</strong>
+            <div class="mini-actions">
+              <button class="btn btn-secondary btn-sm" data-choice="sim">Sim, corrige falhas</button>
+              <button class="btn btn-secondary btn-sm" data-choice="nao">Não faz diferença</button>
+            </div>
+            <div class="mini-feedback" style="font-size:0.84rem;margin-top:0.45rem;"></div>
+          </div>
+        </article>
+
+        <!-- Tema 6 -->
+        <article class="card topic-card" data-category="fraudes">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="card-icon">🛒</div>
+            <span class="threat-badge badge-warn">Navegação</span>
+          </div>
+          <h3>Sites Suspeitos e Compras Seguras</h3>
+          <p>Nem todos os sites com cadeado (HTTPS) são confiáveis: burlões também criam lojas falsas.</p>
+          <ul>
+            <li>Desconfia de preços impossíveis (ex.: consola nova a 49€).</li>
+            <li>Verifica se há NIF, morada, política de devolução e avaliações reais.</li>
+            <li>Usa cartões virtuais temporários (ex.: MB NET) em compras online.</li>
+          </ul>
+          <div class="compare-box" data-bad="<code>https://lojas-desconto-90porcento.top</code> sem contactos e só aceita transferência direta." data-good="Loja conhecida, domínio oficial, métodos de pagamento seguros e cartão virtual com limite definido.">
+            <div class="compare-tabs">
+              <button class="compare-btn active-bad" data-mode="bad">🚨 Loja Suspeita</button>
+              <button class="compare-btn" data-mode="good">✅ Compra Segura</button>
+            </div>
+            <div class="compare-content"></div>
+          </div>
+          <div class="mini-check" data-answer="nao" data-id="learn_shop">
+            <strong style="font-size:0.86rem;">Mini-desafio: Ter cadeado (HTTPS) garante que uma loja é honesta?</strong>
+            <div class="mini-actions">
+              <button class="btn btn-secondary btn-sm" data-choice="sim">Sim, garante sempre</button>
+              <button class="btn btn-secondary btn-sm" data-choice="nao">Não, apenas cifra a ligação</button>
+            </div>
+            <div class="mini-feedback" style="font-size:0.84rem;margin-top:0.45rem;"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>NAVEGIX</strong> — Aprende. Protege-te. Navega em segurança.<br>
+        <span>Prova de Aptidão Profissional (TGPSI) • Agrupamento de Escolas Dr. Serafim Leite</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="academy.html">Academy</a>
+        <a href="kids.html">Kids</a>
+        <a href="ferramentas.html">Ferramentas</a>
+        <a href="perfil.html">Perfil</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    let currentFilter = 'all';
+
+    function applyTopicFilters() {
+      const term = document.getElementById('topic-search').value.trim().toLowerCase();
+      document.querySelectorAll('.topic-card').forEach(card => {
+        const catOk = currentFilter === 'all' || card.dataset.category === currentFilter;
+        const textOk = !term || card.textContent.toLowerCase().includes(term);
+        card.style.display = (catOk && textOk) ? 'flex' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        applyTopicFilters();
+      });
+    });
+
+    document.getElementById('topic-search').addEventListener('input', applyTopicFilters);
+
+    // Interactive Example Toggles (Perigoso vs Seguro)
+    document.querySelectorAll('.compare-box').forEach(box => {
+      const content = box.querySelector('.compare-content');
+      const btns = box.querySelectorAll('.compare-btn');
+      const showMode = (mode) => {
+        content.innerHTML = mode === 'bad' ? box.dataset.bad : box.dataset.good;
+        btns.forEach(b => {
+          b.classList.remove('active-bad', 'active-good');
+          if (b.dataset.mode === mode) {
+            b.classList.add(mode === 'bad' ? 'active-bad' : 'active-good');
+          }
+        });
+      };
+      btns.forEach(b => b.addEventListener('click', () => showMode(b.dataset.mode)));
+      showMode('bad');
+    });
+
+    // Mini-desafios por cartão (+10 XP)
+    document.querySelectorAll('.mini-check').forEach(block => {
+      const correct = block.dataset.answer;
+      const cid = block.dataset.id;
+      const fb = block.querySelector('.mini-feedback');
+      block.querySelectorAll('button[data-choice]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.choice === correct) {
+            const res = NavegixApp.addXP(10, 'Mini-desafio em Aprender', cid);
+            fb.style.color = '#6ee7b7';
+            fb.textContent = res.awarded ? '✓ Correto! +10 XP ganhos.' : '✓ Correto! (XP já atribuído antes).';
+          } else {
+            fb.style.color = '#fca5a5';
+            fb.textContent = '✗ Tenta outra vez! Revê o exemplo acima.';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil e Conquistas — NAVEGIX</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-wrapper {
+      max-width: 960px;
+      margin: 0.5rem auto 1rem;
+    }
+    .auth-showcase {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.09);
+    }
+    .auth-hero-pane {
+      background: linear-gradient(145deg, #0284c7 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 2.4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-hero-pane::after {
+      content: '';
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      bottom: -80px;
+      right: -70px;
+      pointer-events: none;
+    }
+    .auth-feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .auth-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .auth-feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .auth-form-pane {
+      padding: 2.2rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.3rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.35rem;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 0.6rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .auth-tab.active {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .pwd-rules {
+      list-style: none;
+      font-size: 0.8rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem 0.65rem;
+      margin-top: 0.55rem;
+      padding: 0.65rem 0.8rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+    }
+    .pwd-rules li.ok { color: #047857; font-weight: 600; }
+    .pwd-rules li.no { color: var(--text-muted); }
+    @media (max-width: 840px) {
+      .auth-showcase { grid-template-columns: 1fr; }
+      .auth-hero-pane { padding: 1.8rem 1.5rem; }
+      .auth-form-pane { padding: 1.6rem 1.4rem; }
+      .pwd-rules { grid-template-columns: 1fr; }
+    }
+
+    .badge-card {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+    }
+    .badge-card.locked {
+      opacity: 0.45;
+      filter: grayscale(1);
+    }
+    .badge-card.unlocked {
+      border-color: var(--accent-success);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    /* Diploma / Certificate Showcase */
+    .cert-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .certificate-frame {
+      position: relative;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.15rem;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+    }
+    .certificate-frame.theme-gold {
+      background: linear-gradient(135deg, #fffdf7 0%, #ffffff 50%, #fef9ec 100%);
+    }
+    .certificate-frame.theme-tech {
+      background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 50%, #eff6ff 100%);
+    }
+    .certificate-inner {
+      position: relative;
+      border: 3px solid #0284c7;
+      border-radius: 10px;
+      padding: 2.5rem 2.2rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 45%, rgba(2, 132, 199, 0.03), transparent 65%);
+    }
+    .certificate-frame.theme-gold .certificate-inner {
+      border-color: #b45309;
+      background: radial-gradient(circle at 50% 45%, rgba(217, 119, 6, 0.04), transparent 65%);
+    }
+    .certificate-inner::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(2, 132, 199, 0.35);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .certificate-frame.theme-gold .certificate-inner::before {
+      border-color: rgba(180, 83, 9, 0.35);
+    }
+    .cert-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 9rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: rgba(2, 132, 199, 0.045);
+      pointer-events: none;
+      user-select: none;
+    }
+    .certificate-frame.theme-gold .cert-watermark {
+      color: rgba(180, 83, 9, 0.045);
+    }
+    .cert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .cert-crest {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-align: left;
+    }
+    .cert-crest-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+    .certificate-frame.theme-gold .cert-crest-logo {
+      background: linear-gradient(135deg, #d97706, #92400e);
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.25);
+    }
+    .cert-serial {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.05);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+    .cert-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0.35rem 0 0.6rem;
+      letter-spacing: 0.01em;
+    }
+    .cert-recipient {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      font-style: italic;
+      font-weight: 700;
+      color: #0369a1;
+      display: inline-block;
+      padding: 0.25rem 1.8rem;
+      border-bottom: 2px solid rgba(2, 132, 199, 0.4);
+      margin: 0.6rem 0 0.9rem;
+    }
+    .certificate-frame.theme-gold .cert-recipient {
+      color: #92400e;
+      border-bottom-color: rgba(180, 83, 9, 0.4);
+    }
+    .cert-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1.35rem auto;
+      max-width: 680px;
+      position: relative;
+      z-index: 1;
+    }
+    .cert-stat-pill {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .cert-footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+    .cert-sig {
+      text-align: center;
+      min-width: 170px;
+    }
+    .cert-sig-line {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #0f172a;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.35);
+      margin-bottom: 0.3rem;
+    }
+    .cert-sig span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .cert-seal {
+      width: 86px;
+      height: 86px;
+      flex-shrink: 0;
+    }
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .section { padding: 0 !important; }
+      .certificate-frame { box-shadow: none !important; border: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">NX</div>
+        <div class="brand-text">NAVE<span>GIX</span></div>
+      </a>
+      <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="academy.html">Academy</a></li>
+        <li><a href="kids.html">Kids</a></li>
+        <li><a href="professores.html">Professores</a></li>
+        <li><a href="ferramentas.html">Ferramentas</a></li>
+        <li><a href="perfil.html" class="active">Perfil</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="perfil.html" class="xp-pill" id="header-xp-pill">Nível 1 • 0 XP</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <!-- SECÇÃO DE LOGIN / REGISTO -->
+      <section id="auth-section" class="auth-wrapper" style="display:none;">
+        <div class="auth-showcase">
+          <!-- Painel Esquerdo: Apresentação & Segurança -->
+          <div class="auth-hero-pane">
+            <div>
+              <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:1.25rem;">
+                <div style="width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);display:grid;place-items:center;font-weight:900;font-size:1.1rem;">NX</div>
+                <strong style="font-size:1.15rem;letter-spacing:0.04em;">NAVEGIX</strong>
+              </div>
+              <h1 style="font-size:clamp(1.55rem,2.6vw,2.05rem);line-height:1.2;margin-bottom:0.75rem;color:#ffffff;">
+                Acesso Seguro ao Teu Perfil
+              </h1>
+              <p style="font-size:0.94rem;color:rgba(255,255,255,0.88);line-height:1.6;">
+                Entra com o teu email ou telemóvel e uma palavra-passe forte para acompanhares o teu progresso na Academy.
+              </p>
+
+              <ul class="auth-feature-list">
+                <li class="auth-feature-item">
+                  <div class="auth-feature-icon">🔐</div>
+                  <div><strong>Proteção SHA-256 Local</strong><br>A tua palavra-passe é cifrada por hash no teu dispositivo.</div>
+                </li>
+                <li class="auth-feature-item">
+                  <div class="auth-feature-icon">🧪</div>
+                  <div><strong>Salas, XP e Medalhas</strong><br>Guarda flags capturadas, simulações e recordes do Quiz.</div>
+                </li>
+                <li class="auth-feature-item">
+                  <div class="auth-feature-icon">🎓</div>
+                  <div><strong>Certificado Oficial</strong><br>Desbloqueia o teu diploma personalizado pronto a imprimir.</div>
+                </li>
+              </ul>
+            </div>
+
+            <div style="font-size:0.78rem;color:rgba(255,255,255,0.75);border-top:1px solid rgba(255,255,255,0.2);padding-top:0.85rem;">
+              🛡️ Ambiente educativo 100% privado • Sem envio de dados para servidores externos.
+            </div>
+          </div>
+
+          <!-- Painel Direito: Formulário -->
+          <div class="auth-form-pane">
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab active" id="tab-login-btn">Iniciar Sessão</button>
+              <button type="button" class="auth-tab" id="tab-register-btn">Criar Conta</button>
+            </div>
+
+            <form id="auth-form" style="display:flex;flex-direction:column;gap:0.95rem;">
+              <div id="register-only-fields" style="display:none;flex-direction:column;gap:0.95rem;">
+                <div>
+                  <label for="auth-name" style="display:block;font-size:0.86rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.3rem;">👤 Nome / Alcunha</label>
+                  <input type="text" id="auth-name" class="input" maxlength="40" placeholder="Ex.: João Silva">
+                </div>
+                <div>
+                  <label for="auth-role" style="display:block;font-size:0.86rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.3rem;">🎭 Perfil</label>
+                  <select id="auth-role" class="input">
+                    <option value="Estudante">Estudante</option>
+                    <option value="Professor(a)">Professor(a)</option>
+                    <option value="Visitante">Visitante / Encarregado de Educação</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="auth-contact" style="display:block;font-size:0.86rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.3rem;">📧 Email ou Número de Telemóvel</label>
+                <input type="text" id="auth-contact" class="input" placeholder="exemplo@email.pt ou +351 912 345 678" required>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+                  <label for="auth-password" style="font-size:0.86rem;font-weight:600;color:var(--text-secondary);">🔑 Palavra-passe Forte</label>
+                  <button type="button" id="auth-gen-pwd" style="background:none;border:none;color:var(--accent-primary);font-size:0.78rem;font-weight:700;cursor:pointer;">⚡ Gerar forte</button>
+                </div>
+                <div style="display:flex;gap:0.5rem;">
+                  <input type="password" id="auth-password" class="input" placeholder="Mínimo 12 caracteres seguros" required>
+                  <button type="button" id="auth-toggle-pwd" class="btn btn-secondary btn-sm">Mostrar</button>
+                </div>
+                <ul class="pwd-rules" id="auth-pwd-rules">
+                  <li id="r-len" class="no">○ 12+ caracteres</li>
+                  <li id="r-upper" class="no">○ Maiúscula (A-Z)</li>
+                  <li id="r-lower" class="no">○ Minúscula (a-z)</li>
+                  <li id="r-num" class="no">○ Número (0-9)</li>
+                  <li id="r-sym" class="no">○ Símbolo (!@#...)</li>
+                  <li id="r-weak" class="no">○ Sem padrões fracos</li>
+                </ul>
+              </div>
+
+              <div id="auth-feedback" style="display:none;"></div>
+
+              <button type="submit" class="btn btn-primary" id="auth-submit-btn" style="width:100%;padding:0.85rem;">Iniciar Sessão</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECÇÃO DO PERFIL AUTENTICADO -->
+      <div id="profile-dashboard" style="display:none;">
+        <div class="section-header no-print" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;max-width:none;">
+          <div>
+            <span class="eyebrow">Progresso Pessoal</span>
+            <h1>O Teu Perfil NAVEGIX</h1>
+            <p>Acompanha os pontos e medalhas conquistadas na Academy e imprime o teu certificado de aprendizagem.</p>
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <a href="admin.html" class="btn btn-secondary btn-sm">⚙️ Painel Admin</a>
+            <button type="button" id="btn-logout" class="btn btn-secondary btn-sm">Terminar Sessão</button>
+          </div>
+        </div>
+
+        <div class="grid-2 no-print" style="margin-bottom:2rem;">
+          <section class="card">
+            <h3>👤 Dados da Conta</h3>
+            <form id="profile-form" style="display:flex;flex-direction:column;gap:0.85rem;">
+              <div>
+                <label style="display:block;font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.3rem;">Email / Telemóvel associado</label>
+                <input type="text" id="prof-contact" class="input" disabled>
+              </div>
+              <div>
+                <label for="prof-name" style="display:block;font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.3rem;">Nome / Alcunha</label>
+                <input type="text" id="prof-name" class="input" maxlength="40" required>
+              </div>
+              <div>
+                <label for="prof-role" style="display:block;font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.3rem;">Perfil</label>
+                <select id="prof-role" class="input">
+                  <option value="Estudante">Estudante</option>
+                  <option value="Professor(a)">Professor(a)</option>
+                  <option value="Visitante">Visitante / Encarregado de Educação</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary btn-sm">Guardar Alterações</button>
+                <button type="button" id="btn-reset-progress" class="btn btn-secondary btn-sm">Reiniciar Pontos</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <h3>📊 Resumo de Evolução</h3>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.9rem;">
+              <div class="stat-box">
+                <strong id="prof-xp">0 XP</strong>
+                <span>Pontos acumulados</span>
+              </div>
+              <div class="stat-box">
+                <strong id="prof-level">Nível 1</strong>
+                <span id="prof-level-title">Iniciante Digital</span>
+              </div>
+              <div class="stat-box">
+                <strong id="prof-challenges">0</strong>
+                <span>Desafios concluídos</span>
+              </div>
+              <div class="stat-box">
+                <strong id="prof-best-quiz">0%</strong>
+                <span>Melhor nota no Quiz</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="card no-print" style="margin-bottom:2rem;">
+          <h3>🏅 Medalhas e Conquistas</h3>
+          <div class="grid-3" id="badges-grid"></div>
+        </section>
+
+        <section class="card no-print" style="margin-bottom:2rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+            <h3>🕒 Histórico de Atividade</h3>
+            <span style="font-size:0.84rem;color:var(--text-muted);">Últimos 20 registos</span>
+          </div>
+          <div id="history-list" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+        </section>
+
+        <section id="certificate-area">
+          <div class="cert-toolbar no-print">
+            <div>
+              <h3 style="margin:0;">🎓 O Teu Certificado Oficial NAVEGIX</h3>
+              <p style="font-size:0.88rem;color:var(--text-secondary);">Personaliza o estilo e imprime ou guarda em PDF.</p>
+            </div>
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-cert-theme-tech">💎 Tech Azul</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-cert-theme-gold">🏆 Clássico Dourado</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+            </div>
+          </div>
+
+          <div class="certificate-frame theme-tech" id="cert-frame">
+            <div class="certificate-inner">
+              <div class="cert-watermark">NAVEGIX</div>
+
+              <div class="cert-header">
+                <div class="cert-crest">
+                  <div class="cert-crest-logo">NX</div>
+                  <div>
+                    <strong style="display:block;font-size:0.98rem;color:#0f172a;">NAVEGIX Academy</strong>
+                    <span style="font-size:0.78rem;color:var(--text-muted);">Agrupamento de Escolas Dr. Serafim Leite • TGPSI</span>
+                  </div>
+                </div>
+                <span class="cert-serial" id="cert-serial">ID: NX-2026-0001</span>
+              </div>
+
+              <span class="eyebrow" style="margin-bottom:0.4rem;">Cibersegurança &amp; Literacia Digital</span>
+              <h2 class="cert-title">Certificado de Mérito e Conclusão</h2>
+              <p style="color:var(--text-secondary);font-size:0.98rem;margin:0.2rem auto;max-width:620px;position:relative;z-index:1;">
+                Certifica-se solenemente que
+              </p>
+
+              <div class="cert-recipient" id="cert-name">Utilizador</div>
+
+              <p style="color:var(--text-secondary);max-width:650px;margin:0.4rem auto 0;font-size:0.96rem;line-height:1.65;position:relative;z-index:1;">
+                concluiu com sucesso atividades práticas de sensibilização, defesa contra ameaças digitais e laboratórios interativos na plataforma educativa <strong>NAVEGIX</strong>.
+              </p>
+
+              <div class="cert-stats-row">
+                <span class="cert-stat-pill" id="cert-pill-level">🛡️ Nível 1 — Iniciante Digital</span>
+                <span class="cert-stat-pill" id="cert-pill-xp">⚡ 0 XP</span>
+                <span class="cert-stat-pill" id="cert-pill-challenges">🎯 0 Desafios</span>
+                <span class="cert-stat-pill" id="cert-pill-quiz">📝 Quiz: 0%</span>
+              </div>
+
+              <div class="cert-footer-row">
+                <div class="cert-sig">
+                  <div class="cert-sig-line">Equipa NAVEGIX</div>
+                  <span>Coordenação Pedagógica</span>
+                </div>
+
+                <svg class="cert-seal" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="5 3"/>
+                  <circle cx="50" cy="50" r="36" fill="rgba(2, 132, 199, 0.08)" stroke="#0284c7" stroke-width="2"/>
+                  <text x="50" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">NAVEGIX</text>
+                  <text x="50" y="59" text-anchor="middle" font-size="9" font-weight="700" fill="#0284c7">VERIFICADO</text>
+                  <text x="50" y="71" text-anchor="middle" font-size="8" font-weight="600" fill="#475569">2026</text>
+                </svg>
+
+                <div class="cert-sig">
+                  <div class="cert-sig-line" id="cert-date">--/--/----</div>
+                  <span>Data de Emissão</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>NAVEGIX</strong> — Aprende. Protege-te. Navega em segurança.<br>
+        <span>Prova de Aptidão Profissional (TGPSI) • Agrupamento de Escolas Dr. Serafim Leite</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="aprender.html">Aprender</a>
+        <a href="academy.html">Academy</a>
+        <a href="kids.html">Kids</a>
+        <a href="ferramentas.html">Ferramentas</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    let authMode = 'login';
+
+    function updatePasswordRulesUI(pwd) {
+      const res = NavegixApp.checkStrongPassword(pwd);
+      const map = {
+        'r-len': res.checks.len,
+        'r-upper': res.checks.upper,
+        'r-lower': res.checks.lower,
+        'r-num': res.checks.num,
+        'r-sym': res.checks.sym,
+        'r-weak': res.checks.noWeak
+      };
+      Object.entries(map).forEach(([id, ok]) => {
+        const el = document.getElementById(id);
+        el.className = ok ? 'ok' : 'no';
+        el.textContent = `${ok ? '✓' : '○'} ${el.textContent.slice(2)}`;
+      });
+      return res.ok;
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('tab-login-btn').classList.toggle('active', !isReg);
+      document.getElementById('tab-register-btn').classList.toggle('active', isReg);
+      document.getElementById('register-only-fields').style.display = isReg ? 'flex' : 'none';
+      document.getElementById('auth-name').required = isReg;
+      document.getElementById('auth-submit-btn').textContent = isReg ? 'Criar Conta Segura' : 'Iniciar Sessão';
+      document.getElementById('auth-feedback').style.display = 'none';
+    }
+
+    function showAuthFeedback(msg, isError = true) {
+      const fb = document.getElementById('auth-feedback');
+      fb.style.display = 'block';
+      fb.className = isError ? 'alert alert-danger' : 'alert alert-success';
+      fb.textContent = msg;
+    }
+
+    function renderProfileView() {
+      const state = NavegixApp.getState();
+      const authSec = document.getElementById('auth-section');
+      const dashSec = document.getElementById('profile-dashboard');
+
+      if (!state.isLoggedIn) {
+        authSec.style.display = 'block';
+        dashSec.style.display = 'none';
+        return;
+      }
+
+      authSec.style.display = 'none';
+      dashSec.style.display = 'block';
+
+      const lvl = NavegixApp.getLevel(state.xp);
+      document.getElementById('prof-contact').value = state.contact || '';
+      document.getElementById('prof-name').value = state.userName;
+      document.getElementById('prof-role').value = state.role || 'Estudante';
+      document.getElementById('prof-xp').textContent = `${state.xp} XP`;
+      document.getElementById('prof-level').textContent = `Nível ${lvl.level}`;
+      document.getElementById('prof-level-title').textContent = lvl.title;
+      document.getElementById('prof-challenges').textContent = state.completedChallenges.length;
+      document.getElementById('prof-best-quiz').textContent = `${state.quizBestScore}%`;
+
+      document.getElementById('cert-name').textContent = state.userName;
+      document.getElementById('cert-pill-level').textContent = `🛡️ Nível ${lvl.level} — ${lvl.title}`;
+      document.getElementById('cert-pill-xp').textContent = `⚡ ${state.xp} XP`;
+      document.getElementById('cert-pill-challenges').textContent = `🎯 ${state.completedChallenges.length} Desafios`;
+      document.getElementById('cert-pill-quiz').textContent = `📝 Quiz: ${state.quizBestScore}%`;
+      document.getElementById('cert-date').textContent = new Date().toLocaleDateString('pt-PT');
+
+      const seedStr = `${state.userName}-${state.xp}-${state.completedChallenges.length}`;
+      let hashNum = 0;
+      for (let i = 0; i < seedStr.length; i++) hashNum = ((hashNum << 5) - hashNum + seedStr.charCodeAt(i)) | 0;
+      const serialCode = String(Math.abs(hashNum) % 9000 + 1000);
+      document.getElementById('cert-serial').textContent = `ID: NX-2026-${serialCode}`;
+
+      const badgesGrid = document.getElementById('badges-grid');
+      badgesGrid.innerHTML = NAVEGIX_BADGES.map(b => {
+        const unlocked = state.badges.includes(b.id);
+        return `
+          <div class="badge-card ${unlocked ? 'unlocked' : 'locked'}">
+            <div style="font-size:1.8rem;">${b.icon}</div>
+            <div>
+              <strong>${NavegixApp.escapeHTML(b.name)}</strong>
+              <p style="font-size:0.84rem;color:var(--text-secondary);margin-top:0.2rem;">${NavegixApp.escapeHTML(b.desc)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const historyEl = document.getElementById('history-list');
+      if (historyEl) {
+        if (!state.history || state.history.length === 0) {
+          historyEl.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Ainda não tens atividades registadas. Completa uma sala na Academy ou um caso no Simulador!</p>';
+        } else {
+          historyEl.innerHTML = state.history.map(h => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:0.65rem 0.85rem;border-radius:var(--radius-sm);background:var(--bg-primary);border:1px solid var(--border-color);font-size:0.9rem;">
+              <div>
+                <strong>${NavegixApp.escapeHTML(h.action)}</strong>
+                <span style="display:block;font-size:0.78rem;color:var(--text-muted);">${NavegixApp.escapeHTML(h.date)}</span>
+              </div>
+              <span class="threat-badge ${h.xp > 0 ? 'badge-safe' : 'badge-info'}">${h.xp > 0 ? `+${h.xp} XP` : 'Conquista'}</span>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    document.getElementById('tab-login-btn').addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('tab-register-btn').addEventListener('click', () => setAuthMode('register'));
+
+    document.getElementById('auth-password').addEventListener('input', (e) => {
+      updatePasswordRulesUI(e.target.value);
+    });
+
+    document.getElementById('auth-toggle-pwd').addEventListener('click', () => {
+      const inp = document.getElementById('auth-password');
+      const btn = document.getElementById('auth-toggle-pwd');
+      const hidden = inp.type === 'password';
+      inp.type = hidden ? 'text' : 'password';
+      btn.textContent = hidden ? 'Ocultar' : 'Mostrar';
+    });
+
+    document.getElementById('auth-gen-pwd').addEventListener('click', () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&*';
+      let pwd = 'Nx!';
+      for (let i = 0; i < 11; i++) pwd += chars[Math.floor(Math.random() * chars.length)];
+      pwd += '9a';
+      const inp = document.getElementById('auth-password');
+      inp.value = pwd;
+      inp.type = 'text';
+      document.getElementById('auth-toggle-pwd').textContent = 'Ocultar';
+      updatePasswordRulesUI(pwd);
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const contactRaw = document.getElementById('auth-contact').value;
+      const pwd = document.getElementById('auth-password').value;
+
+      const contactCheck = NavegixApp.isValidEmailOrPhone(contactRaw);
+      if (!contactCheck.valid) {
+        showAuthFeedback('Introduz um email válido ou um número de telemóvel válido (ex.: 912345678 ou +351912345678).');
+        return;
+      }
+
+      if (!updatePasswordRulesUI(pwd)) {
+        showAuthFeedback('A palavra-passe tem de ser forte e cumprir todos os requisitos listados abaixo.');
+        return;
+      }
+
+      const accounts = NavegixApp.getAccounts();
+      const key = contactCheck.normalized;
+      const pwdHash = await NavegixApp.hashPassword(pwd, key);
+
+      if (authMode === 'register') {
+        if (accounts[key]) {
+          showAuthFeedback('Já existe uma conta registada com esse email ou telemóvel. Muda para "Iniciar Sessão".');
+          return;
+        }
+        const name = document.getElementById('auth-name').value.trim() || 'Utilizador';
+        const role = document.getElementById('auth-role').value;
+        const current = NavegixApp.getState();
+
+        accounts[key] = {
+          userName: name,
+          role,
+          contact: key,
+          passwordHash: pwdHash
+        };
+        NavegixApp.saveAccounts(accounts);
+
+        NavegixApp.saveState({
+          ...current,
+          userName: name,
+          role,
+          contact: key,
+          isLoggedIn: true
+        });
+        renderProfileView();
+      } else {
+        const acc = accounts[key];
+        if (!acc) {
+          showAuthFeedback('Conta não encontrada. Seleciona "Criar Conta" para te registares primeiro.');
+          return;
+        }
+        if (acc.passwordHash !== pwdHash) {
+          showAuthFeedback('Palavra-passe incorreta.');
+          return;
+        }
+        const current = NavegixApp.getState();
+        NavegixApp.saveState({
+          ...current,
+          userName: acc.userName,
+          role: acc.role,
+          contact: acc.contact,
+          isLoggedIn: true
+        });
+        renderProfileView();
+      }
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      const state = NavegixApp.getState();
+      state.isLoggedIn = false;
+      NavegixApp.saveState(state);
+      document.getElementById('auth-password').value = '';
+      updatePasswordRulesUI('');
+      renderProfileView();
+    });
+
+    document.getElementById('profile-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const state = NavegixApp.getState();
+      state.userName = document.getElementById('prof-name').value.trim() || 'Utilizador';
+      state.role = document.getElementById('prof-role').value;
+      NavegixApp.saveState(state);
+
+      const accounts = NavegixApp.getAccounts();
+      if (state.contact && accounts[state.contact]) {
+        accounts[state.contact].userName = state.userName;
+        accounts[state.contact].role = state.role;
+        NavegixApp.saveAccounts(accounts);
+      }
+      renderProfileView();
+    });
+
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      const state = NavegixApp.getState();
+      NavegixApp.saveState({
+        ...state,
+        xp: 0,
+        completedChallenges: [],
+        quizBestScore: 0,
+        badges: [],
+        history: []
+      });
+      renderProfileView();
+    });
+
+    document.getElementById('btn-cert-theme-tech').addEventListener('click', () => {
+      const f = document.getElementById('cert-frame');
+      f.classList.remove('theme-gold');
+      f.classList.add('theme-tech');
+    });
+    document.getElementById('btn-cert-theme-gold').addEventListener('click', () => {
+      const f = document.getElementById('cert-frame');
+      f.classList.remove('theme-tech');
+      f.classList.add('theme-gold');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setAuthMode('login');
+      renderProfileView();
+    });
+  </script>
+</body>
+</html>

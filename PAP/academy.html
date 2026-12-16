@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAVEGIX Academy — Salas Práticas, AttackBox & Laboratórios</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/academy.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container academy-container navbar">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">NX</div>
+        <div class="brand-text">NAVE<span>GIX</span></div>
+      </a>
+      <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="academy.html" class="active">Academy</a></li>
+        <li><a href="kids.html">Kids</a></li>
+        <li><a href="professores.html">Professores</a></li>
+        <li><a href="ferramentas.html">Ferramentas</a></li>
+        <li><a href="perfil.html">Perfil</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="perfil.html" class="xp-pill" id="header-xp-pill">Nível 1 • 0 XP</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:1.8rem;">
+    <div class="container academy-container">
+      <div class="section-header" style="margin-bottom:1.2rem;">
+        <span class="eyebrow">Plataforma Prática de Cibersegurança</span>
+        <h1>NAVEGIX Academy</h1>
+        <p>Explora salas temáticas ao estilo TryHackMe: inicia máquinas alvo virtuais, usa o AttackBox integrado (Terminal Linux, Nmap, Web Target, CyberChef e SIEM) e captura flags.</p>
+      </div>
+
+      <!-- Barra de Comando & Progresso -->
+      <div class="academy-topbar">
+        <div style="flex:1;min-width:240px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+            <strong id="academy-level-title">Nível 1 — Iniciante Digital</strong>
+            <span id="academy-xp-text" style="font-size:0.86rem;color:var(--text-secondary);">0 XP acumulados</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="academy-xp-bar" style="width:0%;"></div>
+          </div>
+        </div>
+        <div class="topbar-stats">
+          <div class="stat-chip">
+            <span>Salas Concluídas</span>
+            <strong id="stat-rooms-done">0 / 8</strong>
+          </div>
+          <div class="stat-chip">
+            <span>Flags Capturadas</span>
+            <strong id="stat-flags-done">0</strong>
+          </div>
+          <a href="perfil.html" class="btn btn-secondary btn-sm">Medalhas & Certificado</a>
+        </div>
+      </div>
+
+      <div class="academy-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="salas">🧪 Salas & AttackBox</button>
+        <button class="tab-btn" data-tab="ligacoes">🔗 Ligar Conceitos</button>
+        <button class="tab-btn" data-tab="simulador">🕵️ Simulador de Ataques</button>
+        <button class="tab-btn" data-tab="quiz">📝 Quiz Técnico</button>
+        <button class="tab-btn" data-tab="ranking">🏅 Classificação</button>
+      </div>
+
+      <!-- TAB 1: SALAS & ATTACKBOX (CATALOG VIEW + ACTIVE ROOM SPLIT-SCREEN) -->
+      <section class="tab-panel active" id="tab-salas">
+        <!-- Vista 1: Catálogo de Salas -->
+        <div id="rooms-catalog-view">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.8rem;margin-bottom:0.9rem;">
+            <div>
+              <strong style="font-size:1.02rem;">🗺️ Percurso de Formação: Do Básico ao Red/Blue Team</strong>
+              <span id="path-overall-text" style="margin-left:0.6rem;font-size:0.86rem;color:var(--text-secondary);">0 de 8 salas concluídas</span>
+            </div>
+            <label style="font-size:0.86rem;color:var(--text-secondary);display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
+              <input type="checkbox" id="toggle-free-mode"> Modo Livre (desbloquear todas as salas)
+            </label>
+          </div>
+
+          <div class="path-stepper" id="path-stepper"></div>
+
+          <div class="catalog-controls">
+            <div class="filter-pills" id="category-filters">
+              <button type="button" class="filter-pill active" data-cat="all">Todas</button>
+              <button type="button" class="filter-pill" data-cat="Phishing & OSINT">Phishing</button>
+              <button type="button" class="filter-pill" data-cat="Criptografia">Criptografia</button>
+              <button type="button" class="filter-pill" data-cat="Redes & Scanning">Redes & Nmap</button>
+              <button type="button" class="filter-pill" data-cat="Linux & PrivEsc">Linux & PrivEsc</button>
+              <button type="button" class="filter-pill" data-cat="Web Security">Web Exploitation</button>
+              <button type="button" class="filter-pill" data-cat="Blue Team / SOC">SOC & SIEM</button>
+              <button type="button" class="filter-pill" data-cat="CTF Completo">CTF Final</button>
+            </div>
+            <input type="search" id="room-search" class="input" style="max-width:260px;padding:0.45rem 0.85rem;" placeholder="🔍 Pesquisar sala ou técnica...">
+          </div>
+
+          <div class="rooms-catalog-grid" id="rooms-grid"></div>
+        </div>
+
+        <!-- Vista 2: Sala Ativa (Split-Screen THM) -->
+        <div id="room-active-view" style="display:none;"></div>
+      </section>
+
+      <!-- TAB 2: LIGAR CONCEITOS -->
+      <section class="tab-panel" id="tab-ligacoes">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;">
+            <div>
+              <h3>🔗 Liga Cada Ameaça à Sua Defesa</h3>
+              <p style="font-size:0.92rem;color:var(--text-secondary);">Seleciona um conceito à esquerda e clica na correspondência certa à direita para criares a ligação.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-match">🔄 Reiniciar Ligações</button>
+          </div>
+          <div class="match-board" id="match-board">
+            <svg class="match-svg" id="match-svg"></svg>
+            <div class="match-col" id="match-left"></div>
+            <div class="match-col" id="match-right"></div>
+          </div>
+          <div id="match-feedback" style="margin-top:1rem;font-size:0.94rem;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SIMULADOR -->
+      <section class="tab-panel" id="tab-simulador">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+            <span class="threat-badge badge-info" id="sim-counter">Caso 1 de 8</span>
+            <span style="font-size:0.86rem;color:var(--text-muted);">Ambiente 100% fictício e educativo</span>
+          </div>
+          <h2 id="sim-title" style="font-size:1.3rem;">Análise de Caso</h2>
+          <div class="sim-artifact" id="sim-artifact"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.85rem;margin-top:0.5rem;">
+            <button class="btn btn-primary" id="btn-sim-threat">🚨 É Ameaça / Fraude</button>
+            <button class="btn btn-secondary" id="btn-sim-safe">✅ Parece Legítimo</button>
+            <button class="btn btn-secondary" id="btn-sim-hint">🔍 Ver Pista</button>
+          </div>
+          <div id="sim-hint" class="alert alert-info" style="display:none;margin-top:0.5rem;font-size:0.88rem;"></div>
+          <div id="sim-feedback" style="display:none;margin-top:0.6rem;"></div>
+
+          <div style="display:flex;justify-content:flex-end;margin-top:0.5rem;">
+            <button class="btn btn-secondary btn-sm" id="btn-sim-next" style="display:none;">Próximo caso →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: QUIZ -->
+      <section class="tab-panel" id="tab-quiz">
+        <div class="card" id="quiz-container">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="threat-badge badge-info" id="quiz-progress">Pergunta 1 de 10</span>
+            <span id="quiz-score-live" style="font-size:0.9rem;color:var(--text-secondary);">Pontuação: 0</span>
+          </div>
+          <h2 id="quiz-question" style="font-size:1.25rem;margin-top:0.4rem;"></h2>
+          <div id="quiz-options" style="display:flex;flex-direction:column;gap:0.7rem;margin-top:0.5rem;"></div>
+          <div id="quiz-feedback" style="display:none;margin-top:0.5rem;"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:0.5rem;">
+            <button class="btn btn-primary btn-sm" id="btn-quiz-next" style="display:none;">Próxima pergunta →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: RANKING -->
+      <section class="tab-panel" id="tab-ranking">
+        <div class="card">
+          <h3>Classificação Educativa da NAVEGIX Academy</h3>
+          <p style="font-size:0.92rem;color:var(--text-secondary);">Compara o teu progresso com outros participantes de exemplo. Completa salas, simuladores e o quiz para subires no ranking!</p>
+          <div style="overflow-x:auto;">
+            <table class="ranking-table">
+              <thead>
+                <tr>
+                  <th>Posição</th>
+                  <th>Utilizador</th>
+                  <th>Nível</th>
+                  <th>Pontos (XP)</th>
+                </tr>
+              </thead>
+              <tbody id="ranking-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container academy-container footer-grid">
+      <div>
+        <strong>NAVEGIX</strong> — Aprende. Protege-te. Navega em segurança.<br>
+        <span>Prova de Aptidão Profissional (TGPSI) • Agrupamento de Escolas Dr. Serafim Leite</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="aprender.html">Aprender</a>
+        <a href="kids.html">Kids</a>
+        <a href="ferramentas.html">Ferramentas</a>
+        <a href="perfil.html">Perfil</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/academy.js"></script>
+</body>
+</html>

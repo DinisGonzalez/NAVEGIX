@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferramentas de Segurança — NAVEGIX</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .chip-btn {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.36rem 0.72rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .chip-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-hover);
+      background: #e0f2fe;
+    }
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+    }
+    .check-list li.ok { color: #047857; font-weight: 600; }
+    .check-list li.no { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">NX</div>
+        <div class="brand-text">NAVE<span>GIX</span></div>
+      </a>
+      <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="academy.html">Academy</a></li>
+        <li><a href="kids.html">Kids</a></li>
+        <li><a href="professores.html">Professores</a></li>
+        <li><a href="ferramentas.html" class="active">Ferramentas</a></li>
+        <li><a href="perfil.html">Perfil</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="perfil.html" class="xp-pill" id="header-xp-pill">Nível 1 • 0 XP</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Interatividade e Segurança</span>
+        <h1>Ferramentas de Segurança Digital</h1>
+        <p>Avalia a força de palavras-passe de teste e analisa links ou mensagens suspeitas de forma 100% privada no teu dispositivo.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- VERIFICADOR DE PALAVRAS-PASSE -->
+        <section class="card" id="verificador">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>🔐 Verificador de Palavras-passe</h3>
+            <span class="threat-badge badge-safe">100% Local</span>
+          </div>
+          <p style="font-size:0.92rem;color:var(--text-secondary);">
+            Avalia o comprimento e a variedade de caracteres. Por privacidade, nada é enviado para servidores nem guardado.
+          </p>
+
+          <div style="display:flex;gap:0.6rem;align-items:center;">
+            <input type="password" class="input" id="pwd-input" placeholder="Escreve uma palavra-passe de teste...">
+            <button type="button" class="btn btn-secondary btn-sm" id="pwd-toggle-vis">Mostrar</button>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:0.35rem;">
+              <span>Força estimada:</span>
+              <strong id="pwd-strength-label">A aguardar...</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="pwd-strength-bar" style="width:0%;"></div>
+            </div>
+          </div>
+
+          <ul class="check-list" id="pwd-checklist">
+            <li id="chk-len" class="no">○ Pelo menos 12 caracteres</li>
+            <li id="chk-upper" class="no">○ Letras maiúsculas (A-Z)</li>
+            <li id="chk-lower" class="no">○ Letras minúsculas (a-z)</li>
+            <li id="chk-num" class="no">○ Números (0-9)</li>
+            <li id="chk-sym" class="no">○ Símbolos especiais (!@#$%...)</li>
+            <li id="chk-common" class="no">○ Sem padrões óbvios (ex.: 123456, password)</li>
+          </ul>
+
+          <div class="alert alert-info" id="pwd-tip" style="font-size:0.88rem;">
+            Dica: Usa uma frase-passe fácil de memorizar combinando palavras, números e símbolos.
+          </div>
+        </section>
+
+        <!-- ANALISADOR EDUCATIVO DE LINKS E MENSAGENS -->
+        <section class="card" id="analisador">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+            <h3>🔍 Analisador de Links e Mensagens</h3>
+            <span class="threat-badge badge-info">Detetor de Sinais</span>
+          </div>
+          <p style="font-size:0.93rem;color:var(--text-secondary);">
+            Cola um link ou texto de mensagem suspeita (ou escolhe um exemplo) para identificar sinais de alerta comuns em ataques de phishing.
+          </p>
+
+          <div class="quick-prompts">
+            <button type="button" class="chip-btn analyzer-sample" data-sample="http://ctt-pagar-taxa.xyz/confirmar?urgente=1">Exemplo: Link CTT falso</button>
+            <button type="button" class="chip-btn analyzer-sample" data-sample="URGENTE: A sua conta foi bloqueada! Envie o PIN e palavra-passe em http://192.168.1.50/banco">Exemplo: SMS bancário falso</button>
+            <button type="button" class="chip-btn analyzer-sample" data-sample="https://www.dge.mec.pt">Exemplo: Site oficial (.pt)</button>
+          </div>
+
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <input type="text" class="input" id="analyzer-input" style="flex:1;min-width:220px;" placeholder="Ex.: http://premio-gratis.xyz ou texto de uma mensagem...">
+            <button type="button" class="btn btn-primary" id="analyzer-btn">Analisar</button>
+          </div>
+
+          <div id="analyzer-result" style="display:none;"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>NAVEGIX</strong> — Aprende. Protege-te. Navega em segurança.<br>
+        <span>Prova de Aptidão Profissional (TGPSI) • Agrupamento de Escolas Dr. Serafim Leite</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="aprender.html">Aprender</a>
+        <a href="academy.html">Academy</a>
+        <a href="kids.html">Kids</a>
+        <a href="professores.html">Professores</a>
+        <a href="perfil.html">Perfil</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAVEGIX — Aprende. Protege-te. Navega em segurança.</title>
+  <meta name="description" content="NAVEGIX: plataforma educativa dedicada à cibersegurança e sensibilização para os perigos da Internet.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">NX</div>
+        <div class="brand-text">NAVE<span>GIX</span></div>
+      </a>
+
+      <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Abrir menu">☰</button>
+
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="index.html" class="active">Início</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="academy.html">Academy</a></li>
+        <li><a href="kids.html">Kids</a></li>
+        <li><a href="professores.html">Professores</a></li>
+        <li><a href="ferramentas.html">Ferramentas</a></li>
+        <li><a href="perfil.html">Perfil</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="perfil.html" class="xp-pill" id="header-xp-pill">Nível 1 • 0 XP</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Introdução ao que é a NAVEGIX -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Projeto PAP • TGPSI • Dr. Serafim Leite</span>
+          <h1>O que é a <span class="highlight">NAVEGIX</span>?</h1>
+          <p class="hero-lead">
+            A <strong>NAVEGIX</strong> (<em>Aprende. Protege-te. Navega em segurança.</em>) é uma plataforma educativa dedicada à cibersegurança. O seu objetivo é informar, ensinar e sensibilizar crianças, jovens e adultos para os riscos digitais, ajudando cada utilizador a adotar comportamentos mais seguros na Internet.
+          </p>
+          <div class="hero-cta">
+            <a href="aprender.html" class="btn btn-primary">Explorar Conteúdos →</a>
+            <a href="academy.html" class="btn btn-secondary">Ir para a Academy</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Missão NAVEGIX">
+          <div class="terminal-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">navegix://missao</span>
+          </div>
+          <div class="threat-list">
+            <div class="threat-item">
+              <span class="threat-badge badge-info">APRENDER</span>
+              <div>
+                <strong>Informação clara e acessível</strong>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Explicações simples sobre ameaças reais, pensadas para todas as idades.</p>
+              </div>
+            </div>
+            <div class="threat-item">
+              <span class="threat-badge badge-safe">PROTEGER</span>
+              <div>
+                <strong>Prevenção no dia a dia</strong>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Boas práticas para proteger contas, palavras-passe, dispositivos e dados pessoais.</p>
+              </div>
+            </div>
+            <div class="threat-item">
+              <span class="threat-badge badge-warn">PRATICAR</span>
+              <div>
+                <strong>Simulações e desafios seguros</strong>
+                <p style="font-size:0.86rem;color:var(--text-secondary);">Aprender a reconhecer armadilhas digitais antes de acontecerem na vida real.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Os Perigos da Internet -->
+    <section class="section" style="padding-top:1.5rem;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Sensibilização</span>
+          <h2>Principais Perigos da Internet</h2>
+          <p>A Internet traz enormes vantagens, mas também expõe os utilizadores a ameaças que muitas vezes passam despercebidas. Conhece os riscos mais comuns:</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">🎣</div>
+            <h3>Phishing e Burlas Online</h3>
+            <p>Mensagens, emails ou sites falsos que imitam bancos, lojas ou serviços conhecidos para roubar palavras-passe, códigos ou dinheiro.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🦠</div>
+            <h3>Vírus, Malware e Ransomware</h3>
+            <p>Programas maliciosos escondidos em ficheiros ou downloads suspeitos que podem espiar o dispositivo, danificar dados ou bloquear ficheiros.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🔓</div>
+            <h3>Palavras-passe Fracas</h3>
+            <p>Usar combinações simples ou repetir a mesma palavra-passe em vários sites facilita o acesso não autorizado às tuas contas.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🪪</div>
+            <h3>Roubo de Dados Pessoais</h3>
+            <p>Partilhar morada, escola, documentos ou fotos privadas pode permitir a desconhecidos criar perfis falsos ou cometer fraudes.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💬</div>
+            <h3>Contactos Suspeitos nas Redes</h3>
+            <p>Perfis falsos nas redes sociais ou jogos online que tentam ganhar confiança para pedir informações pessoais ou dinheiro.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📶</div>
+            <h3>Redes Wi-Fi Públicas Inseguras</h3>
+            <p>Ligar-se a redes abertas sem proteção pode expor dados enviados por sites ou aplicações a terceiros na mesma rede.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notícias e Alertas de Cibersegurança -->
+    <section class="section" id="noticias-alertas" style="padding-top:1rem;">
+      <div class="container">
+        <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;max-width:none;">
+          <div>
+            <span class="eyebrow">Atualidade Digital</span>
+            <h2>📰 Notícias e Alertas de Cibersegurança</h2>
+            <p>Acompanha os alertas recentes de burlas, campanhas de phishing e recomendações de segurança.</p>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;" id="news-filters">
+            <button type="button" class="btn btn-primary btn-sm news-filter-btn" data-sev="all">Todos</button>
+            <button type="button" class="btn btn-secondary btn-sm news-filter-btn" data-sev="Crítico">🚨 Crítico</button>
+            <button type="button" class="btn btn-secondary btn-sm news-filter-btn" data-sev="Alerta">⚠️ Alerta</button>
+            <button type="button" class="btn btn-secondary btn-sm news-filter-btn" data-sev="Informativo">ℹ️ Informativo</button>
+          </div>
+        </div>
+
+        <div class="grid-2" id="news-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>NAVEGIX</strong> — Aprende. Protege-te. Navega em segurança.<br>
+        <span>Prova de Aptidão Profissional (TGPSI) • Agrupamento de Escolas Dr. Serafim Leite</span>
+      </div>
+      <div class="footer-links">
+        <a href="aprender.html">Aprender</a>
+        <a href="academy.html">Academy</a>
+        <a href="kids.html">Kids</a>
+        <a href="ferramentas.html">Ferramentas</a>
+        <a href="perfil.html">Perfil</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    let activeNewsSev = 'all';
+    function renderHomeNews() {
+      const grid = document.getElementById('news-grid');
+      if (!grid || !window.NavegixApp) return;
+      const items = NavegixApp.getNews().filter(n => activeNewsSev === 'all' || n.severity === activeNewsSev);
+      grid.innerHTML = items.map(n => `
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span class="threat-badge ${NavegixApp.escapeHTML(n.badgeClass || 'badge-info')}">${NavegixApp.escapeHTML(n.severity)}</span>
+            <span style="font-size:0.8rem;color:var(--text-muted);">${NavegixApp.escapeHTML(n.date)} • ${NavegixApp.escapeHTML(n.source)}</span>
+          </div>
+          <h3 style="font-size:1.08rem;">${NavegixApp.escapeHTML(n.title)}</h3>
+          <p>${NavegixApp.escapeHTML(n.summary)}</p>
+        </article>
+      `).join('') || '<div class="card"><p>Sem alertas nesta categoria.</p></div>';
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHomeNews();
+      document.querySelectorAll('.news-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.news-filter-btn').forEach(b => {
+            b.className = 'btn btn-secondary btn-sm news-filter-btn';
+          });
+          btn.className = 'btn btn-primary btn-sm news-filter-btn';
+          activeNewsSev = btn.dataset.sev;
+          renderHomeNews();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

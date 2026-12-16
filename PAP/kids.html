@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAVEGIX Kids — Jogo e Segurança para Crianças</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Tema colorido e alegre exclusivo para a secção Kids */
+    body.kids-theme {
+      background-color: #f0f9ff;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(251, 191, 36, 0.22), transparent 32%),
+        radial-gradient(circle at 90% 15%, rgba(244, 114, 182, 0.2), transparent 32%),
+        radial-gradient(circle at 50% 85%, rgba(52, 211, 153, 0.18), transparent 40%);
+      color: #1e293b;
+    }
+
+    body.kids-theme .site-header {
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 3px solid #38bdf8;
+    }
+
+    body.kids-theme .brand { color: #0f172a; }
+    body.kids-theme .brand-text span { color: #f97316; }
+
+    body.kids-theme .nav-links a {
+      color: #475569;
+      font-weight: 600;
+      border-radius: 9999px;
+    }
+    body.kids-theme .nav-links a:hover {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+    body.kids-theme .nav-links a.active {
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+    }
+
+    body.kids-theme .xp-pill {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #b45309;
+    }
+
+    body.kids-theme .mobile-toggle {
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    .kids-hero {
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 55%, #ec4899 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 2.2rem;
+      margin-bottom: 2.3rem;
+      box-shadow: 0 14px 32px rgba(14, 165, 233, 0.24);
+    }
+
+    .kids-eyebrow {
+      display: inline-block;
+      background: #fde047;
+      color: #713f12;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.32rem 0.9rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.85rem;
+    }
+
+    body.kids-theme .section-header h2 { color: #0f172a; }
+    body.kids-theme .section-header p { color: #475569; }
+
+    .kids-danger-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 1.45rem;
+      border: 3px solid #e2e8f0;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: transform 0.2s ease;
+    }
+    .kids-danger-card:hover { transform: translateY(-4px); }
+    .kids-danger-card.c-blue { border-color: #38bdf8; }
+    .kids-danger-card.c-orange { border-color: #fb923c; }
+    .kids-danger-card.c-purple { border-color: #c084fc; }
+    .kids-danger-card.c-green { border-color: #34d399; }
+
+    .kids-icon-bubble {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+    }
+    .b-blue { background: #e0f2fe; }
+    .b-orange { background: #ffedd5; }
+    .b-purple { background: #f3e8ff; }
+    .b-green { background: #d1fae5; }
+
+    .kids-danger-card h3 { color: #0f172a; font-size: 1.18rem; }
+    .kids-danger-card p { color: #475569; font-size: 0.96rem; }
+
+    /* Jogo Interativo Kids */
+    .game-stage {
+      background: #ffffff;
+      border: 4px solid #38bdf8;
+      border-radius: 26px;
+      padding: 1.8rem;
+      box-shadow: 0 14px 34px rgba(14, 165, 233, 0.14);
+    }
+
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px dashed #cbd5e1;
+      margin-bottom: 1.2rem;
+    }
+
+    .hud-pill {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+    }
+
+    .game-progress-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 1.3rem;
+    }
+    .game-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f97316, #eab308, #10b981);
+      border-radius: 9999px;
+      transition: width 0.35s ease;
+    }
+
+    .game-scene-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 1.35rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .kids-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.95rem 1.1rem;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .kids-opt-btn:hover:not(:disabled) {
+      border-color: #0ea5e9;
+      background: #e0f2fe;
+      transform: scale(1.01);
+    }
+    .kids-opt-btn.ok {
+      border-color: #10b981;
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .kids-opt-btn.bad {
+      border-color: #f43f5e;
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+
+    .lesson-card {
+      background: linear-gradient(135deg, #fef9c3, #dcfce7);
+      border: 3px solid #10b981;
+      border-radius: 22px;
+      padding: 1.6rem;
+      color: #0f172a;
+    }
+
+    .lesson-list {
+      margin: 1rem 0 1.25rem;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 1rem;
+      color: #1e293b;
+    }
+
+    body.kids-theme .site-footer {
+      background: #ffffff;
+      border-top: 3px solid #38bdf8;
+      color: #475569;
+    }
+    body.kids-theme .site-footer strong { color: #0f172a; }
+  </style>
+</head>
+<body class="kids-theme">
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">NX</div>
+        <div class="brand-text">NAVE<span>GIX</span></div>
+      </a>
+      <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="academy.html">Academy</a></li>
+        <li><a href="kids.html" class="active">Kids</a></li>
+        <li><a href="professores.html">Professores</a></li>
+        <li><a href="ferramentas.html">Ferramentas</a></li>
+        <li><a href="perfil.html">Perfil</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="perfil.html" class="xp-pill" id="header-xp-pill">Nível 1 • 0 XP</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <!-- Pequena Introdução -->
+      <section class="kids-hero">
+        <span class="kids-eyebrow">🌟 NAVEGIX Kids • Para os mais novos</span>
+        <h1 style="font-size:clamp(1.9rem,3.8vw,2.8rem);margin-bottom:0.75rem;">Olá! Vamos aprender a navegar em segurança! 🚀</h1>
+        <p style="font-size:1.08rem;max-width:66ch;color:rgba(255,255,255,0.95);">
+          A Internet é um sítio super divertido para jogar, ver vídeos e aprender coisas novas. Mas, tal como na rua olhamos para os dois lados antes de atravessar, na Internet também precisamos de regras para estarmos sempre seguros!
+        </p>
+      </section>
+
+      <!-- O que são os perigos da Internet -->
+      <section style="margin-bottom:2.8rem;">
+        <div class="section-header" style="margin-bottom:1.4rem;">
+          <span class="kids-eyebrow" style="background:#bae6fd;color:#0369a1;">👀 Fica atento</span>
+          <h2>Quais são os perigos da Internet?</h2>
+          <p>Conhece 4 coisas a que deves ter muita atenção quando usas o telemóvel, tablet ou computador:</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="kids-danger-card c-blue">
+            <div class="kids-icon-bubble b-blue">🕵️</div>
+            <h3>1. Desconhecidos Online</h3>
+            <p>Na Internet, qualquer pessoa pode usar uma fotografia falsa e fingir que tem a tua idade. Nunca digas o teu nome completo, morada ou escola a quem não conheces na vida real.</p>
+          </article>
+
+          <article class="kids-danger-card c-orange">
+            <div class="kids-icon-bubble b-orange">🎁</div>
+            <h3>2. Prémios e Jogos Falsos</h3>
+            <p>Mensagens a dizer "Ganhaste um telemóvel!" ou "Moedas grátis para o teu jogo!" são armadilhas para enganar e roubar contas. Não cliques!</p>
+          </article>
+
+          <article class="kids-danger-card c-purple">
+            <div class="kids-icon-bubble b-purple">🔑</div>
+            <h3>3. Palavras-passe são Segredos</h3>
+            <p>A tua palavra-passe é como a chave de casa. Nunca a dês a amigos nem a desconhecidos — só os teus pais ou encarregados de educação a devem saber.</p>
+          </article>
+
+          <article class="kids-danger-card c-green">
+            <div class="kids-icon-bubble b-green">🗣️</div>
+            <h3>4. Pedir Ajuda é Super Importante</h3>
+            <p>Se vires algo estranho, assustador ou alguém for mal-educado contigo online, não respondas. Mostra logo aos teus pais ou professores!</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Jogo Interativo Kids -->
+      <section>
+        <div class="section-header" style="margin-bottom:1.2rem;">
+          <span class="kids-eyebrow" style="background:#bbf7d0;color:#166534;">🎮 Jogo Interativo</span>
+          <h2>Aventura do Explorador Seguro</h2>
+          <p>Ajuda o nosso explorador a tomar as decisões certas em 10 missões! No final, vais desbloquear a Grande Lição da Internet Segura.</p>
+        </div>
+
+        <div class="game-stage" id="kids-game-stage"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>NAVEGIX</strong> — Aprende. Protege-te. Navega em segurança.<br>
+        <span>Prova de Aptidão Profissional (TGPSI) • Agrupamento de Escolas Dr. Serafim Leite</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="aprender.html">Aprender</a>
+        <a href="academy.html">Academy</a>
+        <a href="kids.html">Kids</a>
+        <a href="ferramentas.html">Ferramentas</a>
+        <a href="perfil.html">Perfil</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const GAME_MISSIONS = [
+      {
+        emoji: '🎮',
+        title: 'Missão 1 — O Desconhecido no Jogo',
+        story: 'Estás a jogar o teu jogo favorito e um jogador que não conheces escreve no chat: "Olá! Qual é a tua morada e podes mandar uma foto tua?"',
+        options: [
+          'Envio a minha morada porque ele parece simpático.',
+          'Não envio nada, bloqueio o jogador e conto aos meus pais ou professor.',
+          'Envio só a fotografia da minha escola.'
+        ],
+        correct: 1,
+        winText: 'Boa! Nunca partilhamos morada, escola ou fotos com desconhecidos online.',
+        loseText: 'Cuidado! Na Internet não sabemos quem está do outro lado. Nunca envies dados pessoais ou fotos.'
+      },
+      {
+        emoji: '🎁',
+        title: 'Missão 2 — O Prémio Mágico',
+        story: 'De repente aparece uma janela brilhante: "PARABÉNS! Ganhaste 10.000 moedas grátis! Escreve aqui a tua palavra-passe para receber!"',
+        options: [
+          'Fecho logo a janela porque é uma armadilha.',
+          'Escrevo a minha palavra-passe depressa antes que acabe.',
+          'Uso a palavra-passe do meu melhor amigo.'
+        ],
+        correct: 0,
+        winText: 'Excelente! Ninguém oferece prémios grátis a pedir a tua palavra-passe.',
+        loseText: 'Ups! Isso era uma armadilha para roubar a conta. Palavras-passe nunca se escrevem em prémios estranhos!'
+      },
+      {
+        emoji: '🔑',
+        title: 'Missão 3 — A Chave do Cofre',
+        story: 'Precisas de criar uma palavra-passe nova para proteger a tua conta. Qual destas é a mais forte?',
+        options: [
+          '123456',
+          'Gato!Azul#2026',
+          'joao123'
+        ],
+        correct: 1,
+        winText: 'Perfeito! Misturar letras grandes e pequenas, números e símbolos cria um escudo super forte.',
+        loseText: 'Essa palavra-passe é muito fácil de adivinhar! Escolhe uma que misture letras, números e símbolos.'
+      },
+      {
+        emoji: '🔗',
+        title: 'Missão 4 — O Link Misterioso',
+        story: 'Recebeste uma mensagem a dizer: "Clica já neste link  http://jogo-gratis.xyz para veres uma surpresa!"',
+        options: [
+          'Clico logo para ver o que é!',
+          'Reencaminho o link para toda a turma.',
+          'Não clico e mostro primeiro a um adulto.'
+        ],
+        correct: 2,
+        winText: 'Muito bem! Links estranhos podem ter vírus ou páginas falsas.',
+        loseText: 'Atenção! Clicar em links desconhecidos pode instalar vírus ou levar a sites falsos.'
+      },
+      {
+        emoji: '💬',
+        title: 'Missão 5 — A Mensagem Feia',
+        story: 'Alguém enviou-te uma mensagem feia que te deixou triste ou assustado. O que fazes?',
+        options: [
+          'Não respondo, guardo prova e falo logo com os meus pais ou professor.',
+          'Respondo também com palavras feias.',
+          'Fico calado e não digo a ninguém.'
+        ],
+        correct: 0,
+        winText: 'Acertaste em cheio! Pedir ajuda a um adulto de confiança é sempre a melhor escolha.',
+        loseText: 'Não fiques sozinho nem respondas mal! O mais seguro é mostrar logo a um adulto de confiança.'
+      },
+      {
+        emoji: '📷',
+        title: 'Missão 6 — Pedido de Videochamada',
+        story: 'Um perfil que nunca viste na vida real pede para ligares a câmara do teu tablet numa chamada de vídeo.',
+        options: [
+          'Ligo a câmara só por um minuto.',
+          'Recuso a chamada, bloqueio e aviso os meus pais.',
+          'Mando primeiro uma fotografia do meu quarto.'
+        ],
+        correct: 1,
+        winText: 'Muito bem! Nunca faças videochamadas com desconhecidos.',
+        loseText: 'Cuidado! Nunca ligues a câmara nem mostres o teu quarto a estranhos.'
+      },
+      {
+        emoji: '👾',
+        title: 'Missão 7 — Jogo Grátis de Site Desconhecido',
+        story: 'Encontraste um site que promete descarregar um jogo pago de graça através de um ficheiro "JogoGratis.exe". O que fazes?',
+        options: [
+          'Descarrego logo e instalo no computador.',
+          'Não descarrego, porque pode trazer vírus para o computador.',
+          'Desligo o antivírus para instalar mais depressa.'
+        ],
+        correct: 1,
+        winText: 'Boa! Jogos e aplicações devem ser instalados apenas em lojas oficiais.',
+        loseText: 'Atenção! Ficheiros de sites desconhecidos escondem muitas vezes vírus.'
+      },
+      {
+        emoji: '🏫',
+        title: 'Missão 8 — A Foto com a Farda da Escola',
+        story: 'Vais publicar uma fotografia nas redes sociais onde aparece claramente o nome da tua escola e a placa da tua rua.',
+        options: [
+          'Publico para toda a gente na Internet poder ver.',
+          'Não publico dados da escola nem da rua, e mantenho a conta privada.',
+          'Escrevo também o meu número de telemóvel na legenda.'
+        ],
+        correct: 1,
+        winText: 'Excelente! Proteger onde estudas e moras mantém-te seguro.',
+        loseText: 'Tem cuidado! Mostrar a escola ou a rua dá pistas a desconhecidos sobre onde estás.'
+      },
+      {
+        emoji: '🤝',
+        title: 'Missão 9 — O Amigo Pede a Palavra-passe',
+        story: 'Um colega pede a tua palavra-passe para entrar na tua conta e "ajudar-te a subir de nível" no jogo.',
+        options: [
+          'Dou a palavra-passe porque ele é meu colega.',
+          'Não dou a minha palavra-passe a ninguém, nem a amigos.',
+          'Escrevo a palavra-passe num papel e deixo na mesa.'
+        ],
+        correct: 1,
+        winText: 'Perfeito! A palavra-passe é pessoal e não deve ser partilhada com amigos.',
+        loseText: 'Mesmo com amigos, não devemos partilhar palavras-passe!'
+      },
+      {
+        emoji: '📶',
+        title: 'Missão 10 — Wi-Fi Aberto no Centro Comercial',
+        story: 'Estás num centro comercial com Wi-Fi público sem palavra-passe. Deves entrar na conta de email dos teus pais ou fazer compras online?',
+        options: [
+          'Sim, não faz mal nenhum.',
+          'Não, redes públicas abertas não são seguras para contas importantes.',
+          'Sim, se escrever a palavra-passe devagar.'
+        ],
+        correct: 1,
+        winText: 'Fantástico! Em Wi-Fi público aberto, evita abrir contas importantes.',
+        loseText: 'Cuidado! Outras pessoas na mesma rede aberta podem tentar espiar o que envias.'
+      }
+    ];
+
+    let missionIdx = 0;
+    let stars = 0;
+    let hearts = 3;
+    let missionSolved = false;
+
+    function renderGame() {
+      const stage = document.getElementById('kids-game-stage');
+
+      if (missionIdx >= GAME_MISSIONS.length) {
+        NavegixApp.addXP(50, 'Jogo NAVEGIX Kids concluído', 'kids_game_complete');
+        NavegixApp.unlockBadge('first_step');
+
+        const medal = stars >= 8 ? '🏆 Medalha de Ouro — Super Guardião Kids!' : (stars >= 5 ? '🥈 Medalha de Prata — Explorador Atento!' : '🥉 Medalha de Bronze — Aprendiz Seguro!');
+
+        stage.innerHTML = `
+          <div style="text-align:center;margin-bottom:1.4rem;">
+            <div style="font-size:3rem;">🎉</div>
+            <h3 style="font-size:1.6rem;color:#0f172a;margin:0.3rem 0;">Missão Cumprida!</h3>
+            <p style="font-size:1.05rem;font-weight:700;color:#0284c7;">${medal}</p>
+            <p style="color:#475569;">Conseguiste <strong>${stars} de ${GAME_MISSIONS.length} estrelas ⭐</strong> (+50 XP ganhos!)</p>
+          </div>
+
+          <div class="lesson-card">
+            <h3 style="font-size:1.3rem;margin-bottom:0.4rem;">📖 A Grande Lição da NAVEGIX Kids</h3>
+            <p>Lembra-te sempre destas <strong>4 Regras de Ouro</strong> quando estiveres na Internet:</p>
+            <ol class="lesson-list">
+              <li><strong>Não fales com desconhecidos:</strong> Nunca partilhes a tua morada, escola ou fotos.</li>
+              <li><strong>Desconfia de prémios grátis:</strong> Se parece bom demais para ser verdade, é uma armadilha!</li>
+              <li><strong>Guarda as tuas palavras-passe em segredo:</strong> Usa combinações fortes e só as partilhes com os teus pais.</li>
+              <li><strong>Pede sempre ajuda:</strong> Se algo te assustar ou parecer estranho, mostra logo a um adulto ou professor.</li>
+            </ol>
+            <button type="button" class="btn btn-primary" onclick="restartKidsGame()">🔄 Jogar Outra Vez</button>
+          </div>
+        `;
+        return;
+      }
+
+      const m = GAME_MISSIONS[missionIdx];
+      missionSolved = false;
+      const pct = Math.round((missionIdx / GAME_MISSIONS.length) * 100);
+      const heartsText = '❤️'.repeat(Math.max(0, hearts)) + '🤍'.repeat(Math.max(0, 3 - hearts));
+
+      stage.innerHTML = `
+        <div class="game-hud">
+          <span class="hud-pill">Missão ${missionIdx + 1} de ${GAME_MISSIONS.length}</span>
+          <span class="hud-pill">Estrelas: ⭐ ${stars}</span>
+          <span class="hud-pill">Vidas: ${heartsText}</span>
+        </div>
+
+        <div class="game-progress-track">
+          <div class="game-progress-fill" style="width:${pct}%;"></div>
+        </div>
+
+        <div class="game-scene-box">
+          <div style="font-size:2.4rem;margin-bottom:0.4rem;">${m.emoji}</div>
+          <h3 style="font-size:1.3rem;color:#0f172a;margin-bottom:0.45rem;">${NavegixApp.escapeHTML(m.title)}</h3>
+          <p style="font-size:1.03rem;color:#334155;">${NavegixApp.escapeHTML(m.story)}</p>
+        </div>
+
+        <div id="game-options" style="display:flex;flex-direction:column;gap:0.65rem;">
+          ${m.options.map((opt, i) => `
+            <button type="button" class="kids-opt-btn" onclick="chooseMissionOption(${i}, this)">
+              ${NavegixApp.escapeHTML(opt)}
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="game-feedback" style="margin-top:1rem;font-weight:700;font-size:0.98rem;"></div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+          <button type="button" id="game-next-btn" class="btn btn-primary" style="display:none;" onclick="nextMission()">
+            ${missionIdx + 1 === GAME_MISSIONS.length ? 'Ver Lição Final →' : 'Próxima Missão →'}
+          </button>
+        </div>
+      `;
+    }
+
+    window.chooseMissionOption = function (idx, btn) {
+      if (missionSolved) return;
+      const m = GAME_MISSIONS[missionIdx];
+      const fb = document.getElementById('game-feedback');
+      const allBtns = document.querySelectorAll('#game-options .kids-opt-btn');
+
+      if (idx === m.correct) {
+        missionSolved = true;
+        stars++;
+        allBtns.forEach((b, i) => {
+          b.disabled = true;
+          if (i === m.correct) b.classList.add('ok');
+        });
+        fb.style.color = '#047857';
+        fb.textContent = `✅ ${m.winText}`;
+        document.getElementById('game-next-btn').style.display = 'inline-flex';
+      } else {
+        if (hearts > 0) hearts--;
+        btn.classList.add('bad');
+        btn.disabled = true;
+        fb.style.color = '#be123c';
+        fb.textContent = `❌ ${m.loseText}`;
+        if (hearts === 0) {
+          missionSolved = true;
+          allBtns.forEach((b, i) => {
+            b.disabled = true;
+            if (i === m.correct) b.classList.add('ok');
+          });
+          fb.textContent += ' (A resposta certa ficou marcada a verde para aprenderes!)';
+          document.getElementById('game-next-btn').style.display = 'inline-flex';
+        }
+      }
+    };
+
+    window.nextMission = function () {
+      missionIdx++;
+      renderGame();
+    };
+
+    window.restartKidsGame = function () {
+      missionIdx = 0;
+      stars = 0;
+      hearts = 3;
+      renderGame();
+    };
+
+    document.addEventListener('DOMContentLoaded', renderGame);
+  </script>
+</body>
+</html>

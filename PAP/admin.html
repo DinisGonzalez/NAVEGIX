@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Administração — NAVEGIX</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.4rem;
+    }
+    .admin-tab {
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .admin-tab.active {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .admin-table th, .admin-table td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .admin-table th {
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">NX</div>
+        <div class="brand-text">NAVE<span>GIX</span></div>
+      </a>
+      <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Abrir menu">☰</button>
+      <ul class="nav-links" id="main-nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="aprender.html">Aprender</a></li>
+        <li><a href="academy.html">Academy</a></li>
+        <li><a href="kids.html">Kids</a></li>
+        <li><a href="professores.html">Professores</a></li>
+        <li><a href="ferramentas.html">Ferramentas</a></li>
+        <li><a href="perfil.html">Perfil</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="perfil.html" class="xp-pill" id="header-xp-pill">Nível 1 • 0 XP</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <!-- ECRÃ DE AUTENTICAÇÃO RESERVADA -->
+      <section id="admin-login-box" class="card" style="max-width:480px;margin:1.5rem auto;">
+        <span class="eyebrow">Área Reservada</span>
+        <h2>🔐 Painel de Administração</h2>
+        <p style="font-size:0.92rem;color:var(--text-secondary);">
+          Introduz a chave de administrador para gerires utilizadores, notícias/alertas, questionários da Academy e resultados.
+        </p>
+        <form id="admin-login-form" style="display:flex;flex-direction:column;gap:0.85rem;margin-top:0.4rem;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+              <label for="admin-pass" style="font-size:0.86rem;font-weight:600;color:var(--text-secondary);">Chave de Administrador</label>
+              <button type="button" id="btn-admin-demo" style="background:none;border:none;color:var(--accent-primary);font-size:0.78rem;font-weight:700;cursor:pointer;">⚡ Preencher Demo</button>
+            </div>
+            <input type="password" id="admin-pass" class="input" placeholder="Chave de acesso (Demo: Navegix@Admin2026)" required>
+          </div>
+          <div id="admin-login-fb" style="display:none;"></div>
+          <button type="submit" class="btn btn-primary">Entrar no Painel</button>
+        </form>
+      </section>
+
+      <!-- PAINEL PRINCIPAL -->
+      <section id="admin-dashboard" style="display:none;">
+        <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;max-width:none;margin-bottom:1.5rem;">
+          <div>
+            <span class="eyebrow">Administração NAVEGIX</span>
+            <h1>Gestão da Plataforma</h1>
+            <p>Gere contas registadas, alertas de cibersegurança, perguntas do Quiz e resultados dos utilizadores.</p>
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <button type="button" id="btn-export-report" class="btn btn-secondary btn-sm">📥 Exportar Relatório JSON</button>
+            <button type="button" id="btn-admin-logout" class="btn btn-secondary btn-sm">Sair do Admin</button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="grid-3" style="margin-bottom:1.6rem;">
+          <div class="stat-box">
+            <strong id="adm-stat-accounts">0</strong>
+            <span>Contas registadas</span>
+          </div>
+          <div class="stat-box">
+            <strong id="adm-stat-news">0</strong>
+            <span>Notícias &amp; Alertas ativos</span>
+          </div>
+          <div class="stat-box">
+            <strong id="adm-stat-quiz">0</strong>
+            <span>Perguntas extra no Quiz</span>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-panel="users">👥 Utilizadores &amp; Resultados</button>
+          <button type="button" class="admin-tab" data-panel="news">📰 Notícias &amp; Alertas</button>
+          <button type="button" class="admin-tab" data-panel="quiz">📝 Questionários &amp; Desafios</button>
+        </div>
+
+        <!-- TAB 1: UTILIZADORES -->
+        <div class="admin-panel active card" id="panel-users">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;">
+            <h3>Sessão Atual &amp; Contas Registadas</h3>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-adm-add-xp">+50 XP (Sessão Atual)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-adm-reset-xp">Repor Progresso Atual</button>
+            </div>
+          </div>
+
+          <div id="adm-current-user-box" class="alert alert-info" style="margin:0.85rem 0;"></div>
+
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Contacto</th>
+                  <th>Perfil</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="adm-accounts-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: NOTÍCIAS & ALERTAS -->
+        <div class="admin-panel card" id="panel-news">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.8rem;">
+            <h3>Publicar Alerta ou Notícia de Cibersegurança</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-news">Restaurar Predefinidos</button>
+          </div>
+          <form id="adm-news-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;margin-bottom:1.25rem;">
+            <input type="text" id="news-title" class="input" placeholder="Título do alerta ou notícia" required>
+            <input type="text" id="news-source" class="input" placeholder="Fonte (ex.: CNCS / NAVEGIX)" required>
+            <select id="news-severity" class="input">
+              <option value="Crítico">🚨 Crítico</option>
+              <option value="Alerta">⚠️ Alerta</option>
+              <option value="Informativo">ℹ️ Informativo</option>
+            </select>
+            <input type="text" id="news-summary" class="input" style="grid-column:1/-1;" placeholder="Resumo e recomendação de proteção..." required>
+            <button type="submit" class="btn btn-primary btn-sm" style="width:fit-content;">+ Publicar Alerta</button>
+          </form>
+
+          <div id="adm-news-list" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+        </div>
+
+        <!-- TAB 3: QUESTIONÁRIOS & DESAFIOS -->
+        <div class="admin-panel card" id="panel-quiz">
+          <h3>Adicionar Pergunta Personalizada ao Quiz Técnico da Academy</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.85rem;">
+            As perguntas criadas aqui são adicionadas automaticamente ao final do Quiz Técnico em <code>academy.html</code>.
+          </p>
+          <form id="adm-quiz-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.7rem;margin-bottom:1.25rem;">
+            <input type="text" id="qz-q" class="input" style="grid-column:1/-1;" placeholder="Enunciado da pergunta..." required>
+            <input type="text" id="qz-opt0" class="input" placeholder="Opção A" required>
+            <input type="text" id="qz-opt1" class="input" placeholder="Opção B" required>
+            <input type="text" id="qz-opt2" class="input" placeholder="Opção C" required>
+            <input type="text" id="qz-opt3" class="input" placeholder="Opção D" required>
+            <select id="qz-correct" class="input">
+              <option value="0">Resposta correta: Opção A</option>
+              <option value="1">Resposta correta: Opção B</option>
+              <option value="2">Resposta correta: Opção C</option>
+              <option value="3">Resposta correta: Opção D</option>
+            </select>
+            <input type="text" id="qz-exp" class="input" style="grid-column:1/-1;" placeholder="Explicação educativa após resposta..." required>
+            <button type="submit" class="btn btn-primary btn-sm" style="width:fit-content;">+ Guardar Pergunta</button>
+          </form>
+
+          <div id="adm-quiz-list" style="display:flex;flex-direction:column;gap:0.65rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>NAVEGIX</strong> — Aprende. Protege-te. Navega em segurança.<br>
+        <span>Prova de Aptidão Profissional (TGPSI) • Agrupamento de Escolas Dr. Serafim Leite</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="aprender.html">Aprender</a>
+        <a href="academy.html">Academy</a>
+        <a href="kids.html">Kids</a>
+        <a href="professores.html">Professores</a>
+        <a href="ferramentas.html">Ferramentas</a>
+        <a href="perfil.html">Perfil</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const ADMIN_KEY_DEMO = 'Navegix@Admin2026';
+
+    function renderAdminDashboard() {
+      const accounts = NavegixApp.getAccounts();
+      const accList = Object.values(accounts);
+      const newsList = NavegixApp.getNews();
+      const customQuiz = NavegixApp.getCustomQuiz();
+      const state = NavegixApp.getState();
+      const lvl = NavegixApp.getLevel(state.xp);
+
+      document.getElementById('adm-stat-accounts').textContent = accList.length;
+      document.getElementById('adm-stat-news').textContent = newsList.length;
+      document.getElementById('adm-stat-quiz').textContent = customQuiz.length;
+
+      document.getElementById('adm-current-user-box').innerHTML =
+        `<strong>Utilizador ativo no navegador:</strong> ${NavegixApp.escapeHTML(state.userName)} (${NavegixApp.escapeHTML(state.role)}) • <strong>${state.xp} XP</strong> • Nível ${lvl.level} • ${state.completedChallenges.length} desafios concluídos • Melhor Quiz: ${state.quizBestScore}%`;
+
+      const tbody = document.getElementById('adm-accounts-body');
+      tbody.innerHTML = accList.length
+        ? accList.map(a => `
+            <tr>
+              <td><strong>${NavegixApp.escapeHTML(a.userName)}</strong></td>
+              <td>${NavegixApp.escapeHTML(a.contact)}</td>
+              <td>${NavegixApp.escapeHTML(a.role)}</td>
+              <td><button type="button" class="btn btn-secondary btn-sm" onclick="deleteAccount('${NavegixApp.escapeHTML(a.contact)}')">Remover</button></td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="4" style="color:var(--text-muted);">Nenhuma conta registada neste navegador ainda.</td></tr>';
+
+      const newsEl = document.getElementById('adm-news-list');
+      newsEl.innerHTML = newsList.map(n => `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;padding:0.85rem;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:var(--bg-primary);">
+          <div>
+            <span class="threat-badge ${NavegixApp.escapeHTML(n.badgeClass || 'badge-info')}">${NavegixApp.escapeHTML(n.severity)}</span>
+            <strong style="margin-left:0.4rem;">${NavegixApp.escapeHTML(n.title)}</strong>
+            <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:0.25rem;">${NavegixApp.escapeHTML(n.summary)}</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="deleteNewsItem('${NavegixApp.escapeHTML(n.id)}')">🗑️</button>
+        </div>
+      `).join('');
+
+      const qzEl = document.getElementById('adm-quiz-list');
+      qzEl.innerHTML = customQuiz.length
+        ? customQuiz.map((q, idx) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:0.85rem;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:var(--bg-primary);">
+              <div>
+                <strong>${NavegixApp.escapeHTML(q.q)}</strong>
+                <div style="font-size:0.82rem;color:var(--text-muted);">Correta: ${NavegixApp.escapeHTML(q.options[q.correct])}</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="deleteCustomQuestion(${idx})">🗑️</button>
+            </div>
+          `).join('')
+        : '<p style="color:var(--text-muted);font-size:0.9rem;">Nenhuma pergunta personalizada adicionada (a usar as 10 perguntas base da Academy).</p>';
+    }
+
+    window.deleteAccount = function (contact) {
+      const accs = NavegixApp.getAccounts();
+      delete accs[contact];
+      NavegixApp.saveAccounts(accs);
+      renderAdminDashboard();
+    };
+
+    window.deleteNewsItem = function (id) {
+      const list = NavegixApp.getNews().filter(n => n.id !== id);
+      NavegixApp.saveNews(list);
+      renderAdminDashboard();
+    };
+
+    window.deleteCustomQuestion = function (idx) {
+      const list = NavegixApp.getCustomQuiz();
+      list.splice(idx, 1);
+      NavegixApp.saveCustomQuiz(list);
+      renderAdminDashboard();
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const loginBox = document.getElementById('admin-login-box');
+      const dash = document.getElementById('admin-dashboard');
+
+      const enterAdmin = () => {
+        sessionStorage.setItem('navegix_admin_ok', '1');
+        loginBox.style.display = 'none';
+        dash.style.display = 'block';
+        renderAdminDashboard();
+      };
+
+      if (sessionStorage.getItem('navegix_admin_ok') === '1') enterAdmin();
+
+      document.getElementById('btn-admin-demo').addEventListener('click', () => {
+        document.getElementById('admin-pass').value = ADMIN_KEY_DEMO;
+      });
+
+      document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('admin-pass').value;
+        const fb = document.getElementById('admin-login-fb');
+        if (val === ADMIN_KEY_DEMO) {
+          enterAdmin();
+        } else {
+          fb.style.display = 'block';
+          fb.className = 'alert alert-danger';
+          fb.textContent = 'Chave de administrador incorreta.';
+        }
+      });
+
+      document.getElementById('btn-admin-logout').addEventListener('click', () => {
+        sessionStorage.removeItem('navegix_admin_ok');
+        dash.style.display = 'none';
+        loginBox.style.display = 'block';
+      });
+
+      document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById(`panel-${tab.dataset.panel}`).classList.add('active');
+        });
+      });
+
+      document.getElementById('btn-adm-add-xp').addEventListener('click', () => {
+        NavegixApp.addXP(50, 'Atribuição manual pelo Painel Admin');
+        renderAdminDashboard();
+      });
+
+      document.getElementById('btn-adm-reset-xp').addEventListener('click', () => {
+        const s = NavegixApp.getState();
+        NavegixApp.saveState({ ...s, xp: 0, completedChallenges: [], quizBestScore: 0, badges: [], history: [] });
+        renderAdminDashboard();
+      });
+
+      document.getElementById('btn-reset-news').addEventListener('click', () => {
+        localStorage.removeItem('navegix_news_v1');
+        renderAdminDashboard();
+      });
+
+      document.getElementById('adm-news-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const sev = document.getElementById('news-severity').value;
+        const badgeMap = { 'Crítico': 'badge-danger', 'Alerta': 'badge-warn', 'Informativo': 'badge-info' };
+        const list = NavegixApp.getNews();
+        list.unshift({
+          id: 'n_' + Date.now(),
+          severity: sev,
+          badgeClass: badgeMap[sev] || 'badge-info',
+          date: new Date().toLocaleDateString('pt-PT'),
+          source: document.getElementById('news-source').value.trim(),
+          title: document.getElementById('news-title').value.trim(),
+          summary: document.getElementById('news-summary').value.trim()
+        });
+        NavegixApp.saveNews(list);
+        e.target.reset();
+        renderAdminDashboard();
+      });
+
+      document.getElementById('adm-quiz-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const list = NavegixApp.getCustomQuiz();
+        list.push({
+          q: document.getElementById('qz-q').value.trim(),
+          options: [
+            document.getElementById('qz-opt0').value.trim(),
+            document.getElementById('qz-opt1').value.trim(),
+            document.getElementById('qz-opt2').value.trim(),
+            document.getElementById('qz-opt3').value.trim()
+          ],
+          correct: parseInt(document.getElementById('qz-correct').value, 10),
+          exp: document.getElementById('qz-exp').value.trim()
+        });
+        NavegixApp.saveCustomQuiz(list);
+        e.target.reset();
+        renderAdminDashboard();
+      });
+
+      document.getElementById('btn-export-report').addEventListener('click', () => {
+        const report = {
+          exportedAt: new Date().toISOString(),
+          currentState: NavegixApp.getState(),
+          accounts: Object.values(NavegixApp.getAccounts()).map(a => ({ userName: a.userName, role: a.role, contact: a.contact })),
+          newsCount: NavegixApp.getNews().length,
+          customQuizCount: NavegixApp.getCustomQuiz().length
+        };
+        const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'navegix-relatorio-admin.json';
+        a.click();
+      });
+    });
+  </script>
+</body>
+</html>
